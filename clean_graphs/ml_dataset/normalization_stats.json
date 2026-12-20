@@ -1,0 +1,35 @@
+{
+  "spatial_channels": [
+    "rain_7d_accumulation",
+    "soil_moisture",
+    "log_dist_to_river"
+  ],
+  "temporal_features": [
+    "rain_1d",
+    "rain_3d_mean",
+    "soil_moisture"
+  ],
+  "spatial_means": [
+    154.3515625,
+    0.4776005446910858,
+    0.5928308963775635
+  ],
+  "spatial_stds": [
+    51.434303283691406,
+    0.051511939615011215,
+    0.4905054271221161
+  ],
+  "temporal_means": [
+    22.073387145996094,
+    21.546167373657227,
+    0.45133185386657715
+  ],
+  "temporal_stds": [
+    30.9185733795166,
+    18.210113525390625,
+    0.05360537767410278
+  ],
+  "analysis_resolution_deg": 0.01,
+  "sequence_length": 7,
+  "patch_size": 5
+}

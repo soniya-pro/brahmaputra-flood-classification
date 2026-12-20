@@ -1,0 +1,5 @@
+model,chosen,settings tried,CV ROC-AUC,CV SD
+Logistic regression,"{""C"": 0.01}",6,0.794,0.061
+k-NN,"{""n_neighbors"": 151, ""weights"": ""distance""}",10,0.819,0.067
+Random forest,"{""max_depth"": 12, ""min_samples_leaf"": 10}",12,0.864,0.029
+Gradient boosting,"{""max_iter"": 400, ""max_leaf_nodes"": 31, ""min_samples_leaf"": 20}",30,0.893,0.029

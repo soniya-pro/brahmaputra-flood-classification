@@ -1,0 +1,45 @@
+﻿.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.ipynb_checkpoints/
+
+# Original satellite datasets
+*.nc
+*.tif
+*.tiff
+
+# Large trained model files
+*.h5
+*.keras
+*.pt
+*.pth
+*.pkl
+*.joblib
+
+.streamlit/secrets.toml
+secrets.toml
+.env*
+*.pem
+*.key
+
+water_level/multi-mission_water_level/toProcess_stationReachListBram.dat
+
+# Flood maps of the other EO4FLOOD basins
+eo4flood_basins/
+
+# Intermediate files of niger_data.py and flood_experiment.py
+clean_graphs/niger/*.npz
+clean_graphs/niger/*.npy
+
+# Drafts and documents stay local
+*.docx
+*.pdf
+paper/email_*
+
+# One plot per station, written by clean_water_level.py
+clean_graphs/stations/
+
+# Word lock files
+~$*

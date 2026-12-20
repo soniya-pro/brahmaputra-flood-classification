@@ -1,0 +1,21 @@
+{
+  "sentinel2_scene": "20241015",
+  "viirs_map": "20241012",
+  "codes": {
+    "17": {
+      "meaning": "dry land (vegetation)",
+      "clear_sentinel2_pixels": 3805385,
+      "share_water": 0.03513442135289859
+    },
+    "99": {
+      "meaning": "read as normal open water",
+      "clear_sentinel2_pixels": 2033556,
+      "share_water": 0.677491546827331
+    },
+    "200": {
+      "meaning": "flooded",
+      "clear_sentinel2_pixels": 979740,
+      "share_water": 0.6507951089064445
+    }
+  }
+}

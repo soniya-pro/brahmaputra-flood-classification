@@ -1,0 +1,54 @@
+Brahmaputra flood classifier - evaluation
+==============================================================================
+split     model                             n     acc    prec     rec      F1   ROC-AUC   PR-AUC   Brier
+--------------------------------------------------------------------------------------------------------
+train     CNN-LSTM (hybrid)              6490   89.8%   92.3%   89.8%   91.0%     0.958    0.970   0.079
+train     CNN only                       6490   81.6%   86.2%   81.2%   83.6%     0.900    0.918   0.129
+train     LSTM only                      6490   79.1%   82.2%   81.4%   81.8%     0.874    0.904   0.145
+train     Logistic regression            6490   77.3%   81.5%   78.5%   80.0%     0.856    0.884   0.155
+train     k-NN (k=15)                    6490   99.2%   99.6%   99.0%   99.3%     1.000    1.000   0.004
+train     Random forest                  6490   86.3%   86.8%   90.0%   88.4%     0.946    0.963   0.097
+train     Constant                       6490   57.8%   57.8%  100.0%   73.2%     0.500    0.578   0.244
+train     Distance only                  6490   72.6%   76.5%   75.7%   76.1%     0.782    0.787   0.186
+train     Climatology                    6490   88.0%   83.7%   98.2%   90.4%     0.952    0.958   0.082
+train     Persistence (*)                6490   88.8%   90.4%   90.3%   90.3%     0.939    0.950   0.085
+train     Hybrid calibrated, F1 thr      6490   61.9%   60.3%   99.7%   75.1%     0.958    0.970   0.222
+train     Hybrid calibrated, BA thr      6490   79.2%   97.8%   65.5%   78.5%     0.958    0.970   0.222
+val       CNN-LSTM (hybrid)              1112   84.3%   91.8%   90.4%   91.1%     0.632    0.923   0.132
+val       CNN only                       1112   76.1%   91.4%   80.7%   85.7%     0.606    0.908   0.172
+val       LSTM only                      1112   83.5%   89.7%   92.0%   90.8%     0.571    0.909   0.158
+val       Logistic regression            1112   70.5%   92.3%   73.0%   81.5%     0.598    0.902   0.203
+val       k-NN (k=15)                    1112   71.9%   91.9%   75.1%   82.6%     0.635    0.928   0.218
+val       Random forest                  1112   78.2%   90.9%   84.0%   87.3%     0.644    0.930   0.160
+val       Constant                       1112   89.1%   89.1%  100.0%   94.2%     0.500    0.891   0.195
+val       Distance only                  1112   62.6%   91.7%   63.8%   75.2%     0.586    0.902   0.245
+val       Climatology                    1112   78.0%   94.2%   80.2%   86.6%     0.786    0.963   0.211
+val       Persistence (*)                1112   87.6%   95.4%   90.4%   92.8%     0.792    0.953   0.122
+val       Hybrid calibrated, F1 thr      1112   89.1%   89.1%  100.0%   94.2%     0.632    0.923   0.092
+val       Hybrid calibrated, BA thr      1112   72.8%   93.0%   75.2%   83.1%     0.632    0.923   0.092
+test      CNN-LSTM (hybrid)              8735   74.1%   69.7%   31.9%   43.8%     0.776    0.608   0.205
+test      CNN only                       8735   70.2%   67.2%   11.5%   19.6%     0.742    0.552   0.267
+test      LSTM only                      8735   64.5%   38.6%   20.6%   26.8%     0.534    0.370   0.279
+test      Logistic regression            8735   70.6%   61.1%   19.4%   29.4%     0.750    0.547   0.213
+test      k-NN (k=15)                    8735   69.8%   57.2%   18.5%   27.9%     0.628    0.435   0.240
+test      Random forest                  8735   66.0%   44.9%   32.6%   37.8%     0.609    0.438   0.220
+test      Constant                       8735   31.6%   31.6%  100.0%   48.1%     0.500    0.316   0.284
+test      Distance only                  8735   69.3%   50.9%   89.5%   64.9%     0.827    0.626   0.198
+test      Climatology                    8735   64.2%   46.6%   91.8%   61.9%     0.792    0.559   0.251
+test      Persistence (*)                8735   90.8%   81.8%   91.1%   86.2%     0.929    0.840   0.077
+test      Hybrid calibrated, F1 thr      8735   50.5%   38.6%   96.0%   55.1%     0.776    0.608   0.304
+test      Hybrid calibrated, BA thr      8735   71.4%   74.1%   14.9%   24.9%     0.776    0.608   0.304
+external  CNN-LSTM (hybrid)               394   56.1%    0.0%    0.0%    0.0%     0.842    0.824   0.411
+external  CNN only                        394   56.1%    0.0%    0.0%    0.0%     0.843    0.838   0.432
+external  LSTM only                       394   56.1%    0.0%    0.0%    0.0%     0.557    0.487   0.410
+external  Logistic regression             394   56.1%    0.0%    0.0%    0.0%     0.862    0.831   0.346
+external  k-NN (k=15)                     394   62.2%   96.2%   14.5%   25.1%     0.857    0.813   0.196
+external  Random forest                   394   56.1%    0.0%    0.0%    0.0%     0.573    0.486   0.290
+external  Constant                        394   43.9%   43.9%  100.0%   61.0%     0.500    0.439   0.265
+external  Distance only                   394   76.4%   67.5%   89.0%   76.8%     0.875    0.835   0.163
+external  Climatology                     394   72.6%   62.7%   92.5%   74.8%     0.815    0.703   0.199
+external  Persistence (*)                 394   92.4%   94.4%   87.9%   91.0%     0.919    0.883   0.076
+external  Hybrid calibrated, F1 thr       394   71.6%   63.7%   82.1%   71.7%     0.842    0.824   0.208
+external  Hybrid calibrated, BA thr       394   56.1%    0.0%    0.0%    0.0%     0.842    0.824   0.208
+(*) uses flood observations of earlier dates; other models do not. Samples with such an observation: train 5441/6490, val 1108/1112, test 7736/8735, external 392/394
+Climatology, samples in cells seen in training: train 6490/6490, val 1105/1112, test 8515/8735, external 386/394

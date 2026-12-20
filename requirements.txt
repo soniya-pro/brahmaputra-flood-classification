@@ -1,0 +1,18 @@
+# Versions tested together on Python 3.15.2 (Windows)
+
+# Pipeline: main.py
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+xarray==2026.9.0
+netCDF4==1.7.5.1.post1
+matplotlib==3.11.2
+pillow==13.0.0
+rasterio==1.5.2  # optional: geo_io.py falls back to pillow
+
+# tune_baselines.py and tests/test_against_sklearn.py only
+scikit-learn==1.9.1
+
+# Web app (app.py) only
+streamlit==1.66.1
+requests==2.34.2

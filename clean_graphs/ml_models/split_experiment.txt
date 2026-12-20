@@ -1,0 +1,39 @@
+ROC-AUC on the 2020 flood (n=7,602)
+split           train n CNN-LSTM (hy     CNN only    LSTM only Logistic reg  k-NN (k=15) Random fores Distance onl  Climatology
+random            8,168        0.939        0.894        0.868        0.825        0.916        0.921        0.762        0.848
+date              8,168        0.863        0.870        0.743        0.795        0.716        0.829        0.767        0.875
+space             8,168        0.879        0.825        0.807        0.820        0.853        0.860        0.754        0.500
+event             8,168        0.746        0.796        0.629        0.782        0.723        0.761        0.762        0.692
+event+space       4,084        0.719        0.752        0.549        0.764        0.696        0.728        0.754        0.500
+random 5-fold    13,069        0.948        0.901        0.878        0.825        0.921        0.924        0.762        0.862
+date 5-fold      13,069        0.902        0.870        0.752        0.800        0.695        0.837        0.787        0.898
+space 5-fold     13,069        0.890        0.831        0.816        0.814        0.859        0.860        0.752        0.500
+
+Hybrid: score under each split minus the event split, 2020
+  random          +0.193   dates [+0.061, +0.259]   space [+0.139, +0.276]
+  date            +0.117   dates [-0.003, +0.179]   space [+0.069, +0.187]
+  space           +0.133   dates [-0.016, +0.200]   space [+0.074, +0.224]
+  event+space     -0.027   dates [-0.062, +0.009]   space [-0.094, +0.016]
+  random 5-fold   +0.202   dates [+0.074, +0.266]   space [+0.148, +0.285]
+  date 5-fold     +0.156   dates [+0.038, +0.208]   space [+0.101, +0.237]
+  space 5-fold    +0.144   dates [+0.008, +0.209]   space [+0.078, +0.240]
+
+ROC-AUC on the 2024 flood (n=8,735)
+split           train n CNN-LSTM (hy     CNN only    LSTM only Logistic reg  k-NN (k=15) Random fores Distance onl  Climatology
+random            8,168        0.911        0.904        0.695        0.829        0.856        0.868        0.827        0.949
+date              8,168        0.887        0.895        0.616        0.805        0.795        0.840        0.828        0.958
+space             8,168        0.817        0.801        0.623        0.819        0.785        0.800        0.822        0.500
+event             8,168        0.730        0.769        0.535        0.743        0.633        0.581        0.827        0.776
+event+space       4,084        0.768        0.735        0.554        0.717        0.627        0.614        0.822        0.500
+random 5-fold    13,069        0.925        0.915        0.701        0.828        0.869        0.872        0.827        0.960
+date 5-fold      13,069        0.908        0.906        0.659        0.826        0.813        0.848        0.829        0.967
+space 5-fold     13,069        0.821        0.824        0.646        0.806        0.791        0.818        0.811        0.500
+
+Hybrid: score under each split minus the event split, 2024
+  random          +0.182   dates [+0.123, +0.206]   space [+0.138, +0.230]
+  date            +0.157   dates [+0.094, +0.183]   space [+0.116, +0.204]
+  space           +0.087   dates [+0.018, +0.114]   space [+0.037, +0.129]
+  event+space     +0.038   dates [-0.002, +0.060]   space [-0.006, +0.076]
+  random 5-fold   +0.195   dates [+0.137, +0.221]   space [+0.146, +0.250]
+  date 5-fold     +0.178   dates [+0.119, +0.204]   space [+0.131, +0.230]
+  space 5-fold    +0.091   dates [+0.031, +0.122]   space [+0.020, +0.147]

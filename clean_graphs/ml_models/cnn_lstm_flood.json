@@ -1,0 +1,16 @@
+{
+  "spatial_shape": [
+    3,
+    5,
+    5
+  ],
+  "n_time_features": 3,
+  "conv_channels": [
+    16,
+    32
+  ],
+  "lstm_hidden": 32,
+  "dense_units": 32,
+  "dropout": 0.3,
+  "seed": 42
+}
