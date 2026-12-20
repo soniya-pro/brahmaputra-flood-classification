@@ -1,12 +1,15 @@
 """
-Opens every page of app.py except the one that needs the internet, and checks
-the prediction panel against the stored predictions.
+Opens the pages of app.py, checks the prediction panel against the stored
+predictions, and tests the satellite page with a stand-in for the NASA server.
 
     python tests/test_app.py
 """
+import datetime
+import io
 import json
 import sys
 from pathlib import Path
+from unittest import mock
 
 import numpy as np
 
@@ -62,8 +65,38 @@ def test_prediction():
               and np.allclose(saved[k][:200], p, atol=1e-4) for k in saved.files))
 
 
+def satellite_page(day, working):
+    """Load the image of ``day`` while only the layers in ``working`` have one."""
+    from PIL import Image
+
+    def answer(url, params, **_):
+        shade = 120 if any(w in params["LAYERS"] for w in working) else 0
+        png = io.BytesIO()
+        Image.new("RGB", (40, 20), (shade,) * 3).save(png, "PNG")
+        return mock.Mock(content=png.getvalue(), headers={"Content-Type": "image/png"})
+
+    with mock.patch("requests.get", answer):
+        at = open_page("Satellite Imagery")
+        at.date_input[0].set_value(day)
+        return at.button[0].click().run()
+
+
+def test_satellite_page():
+    at = satellite_page(datetime.date(2024, 1, 1), ["NOAA20", "Terra"])
+    check("satellite image loads", not at.exception and not at.warning
+          and at.session_state["satellite_name"] == "VIIRS NOAA-20")
+    at = satellite_page(datetime.date(2024, 1, 2), ["Aqua"])
+    check("a blank image is replaced by another satellite", not at.exception
+          and at.session_state["satellite_name"] == "MODIS Aqua")
+    at = satellite_page(datetime.date(2024, 1, 3), [])
+    check("a date without any image gives a message", not at.exception
+          and any("no satellite" in w.value for w in at.warning)
+          and "satellite_image_bytes" not in at.session_state)
+
+
 if __name__ == "__main__":
     test_pages()
     test_prediction()
+    test_satellite_page()
     print("ALL TESTS PASSED" if not FAILED else f"FAILED: {FAILED}")
     sys.exit(bool(FAILED))

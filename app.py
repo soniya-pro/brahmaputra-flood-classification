@@ -34,6 +34,14 @@ MODEL_DIR = OUT_DIR / "ml_models"
 DATA_DIR = OUT_DIR / "ml_dataset"
 GIBS_WMS_URL = "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi"
 BRAHMAPUTRA_BBOX = (81.0, 23.0, 99.0, 32.0)  # west, south, east, north
+# Tried in this order: no satellite covers every date, and GIBS answers with a
+# blank image, not an error, when it has none.
+GIBS_LAYERS = {
+    "VIIRS NOAA-20": "VIIRS_NOAA20_CorrectedReflectance_TrueColor",
+    "MODIS Terra": "MODIS_Terra_CorrectedReflectance_TrueColor",
+    "MODIS Aqua": "MODIS_Aqua_CorrectedReflectance_TrueColor",
+    "VIIRS NOAA-21": "VIIRS_NOAA21_CorrectedReflectance_TrueColor",
+}
 
 st.set_page_config(
     page_title="Brahmaputra Flood Susceptibility",
@@ -95,13 +103,22 @@ def load_json(path_str, _mtime):
 
 @st.cache_data(ttl="6h", max_entries=20, show_spinner=False)
 def fetch_nasa_gibs_true_color(date_str, bbox, width=1200, height=600):
-    """Fetch and validate one NASA GIBS true-colour PNG without UI side effects."""
+    """(satellite, PNG) from the first satellite that covers most of the box."""
+    for satellite, layer in GIBS_LAYERS.items():
+        content, covered = request_gibs_image(layer, date_str, bbox, width, height)
+        if covered > 0.5:
+            return satellite, content
+    raise ValueError(f"no satellite has an image for {date_str}; try another date")
+
+
+def request_gibs_image(layer, date_str, bbox, width, height):
+    """(PNG, share of pixels that are not blank) for one NASA GIBS layer."""
     west, south, east, north = bbox
     params = {
         "SERVICE": "WMS",
         "REQUEST": "GetMap",
         "VERSION": "1.3.0",
-        "LAYERS": "MODIS_Terra_CorrectedReflectance_TrueColor",
+        "LAYERS": layer,
         "CRS": "EPSG:4326",
         "BBOX": f"{south},{west},{north},{east}",
         "WIDTH": width,
@@ -123,8 +140,8 @@ def fetch_nasa_gibs_true_color(date_str, bbox, width=1200, height=600):
         raise ValueError(f"NASA GIBS returned {content_type or 'a non-image response'}: {preview}")
 
     with Image.open(BytesIO(response.content)) as image:
-        image.verify()
-    return response.content
+        brightest = np.asarray(image.convert("RGB")).max(axis=2)
+    return response.content, float((brightest > 0).mean())
 
 
 @st.cache_resource(max_entries=2, show_spinner=False)
@@ -300,7 +317,7 @@ elif page == "Station Analysis":
 elif page == "Satellite Imagery":
     st.header("Satellite imagery", icon=":material/satellite_alt:")
     st.markdown(
-        "Load a MODIS Terra true-colour image from NASA GIBS for the Brahmaputra "
+        "Load a true-colour satellite image from NASA GIBS for the Brahmaputra "
         "bounding box (81°E–99°E, 23°N–32°N). The request runs only when submitted."
     )
     st.caption("NASA GIBS is designed for visual reference. Cloud cover and service availability vary by date.")
@@ -324,15 +341,17 @@ elif page == "Satellite Imagery":
         sat_date_str = sat_date.isoformat()
         try:
             with st.spinner(f"Loading NASA GIBS imagery for {sat_date_str}..."):
-                image_bytes = fetch_nasa_gibs_true_color(
+                satellite, image_bytes = fetch_nasa_gibs_true_color(
                     sat_date_str,
                     BRAHMAPUTRA_BBOX,
                 )
             st.session_state["satellite_image_bytes"] = image_bytes
             st.session_state["satellite_image_date"] = sat_date_str
+            st.session_state["satellite_name"] = satellite
             st.session_state.pop("satellite_image_error", None)
         except (requests.RequestException, ValueError, OSError) as exc:
             st.session_state["satellite_image_error"] = str(exc)
+            st.session_state.pop("satellite_image_bytes", None)
 
     satellite_error = st.session_state.get("satellite_image_error")
     if satellite_error:
@@ -344,16 +363,17 @@ elif page == "Satellite Imagery":
     image_bytes = st.session_state.get("satellite_image_bytes")
     image_date = st.session_state.get("satellite_image_date")
     if image_bytes and image_date:
+        satellite = st.session_state["satellite_name"]
         st.image(
             BytesIO(image_bytes),
-            caption=f"NASA GIBS MODIS Terra true-colour image — {image_date}",
+            caption=f"NASA GIBS {satellite} true-colour image — {image_date}",
             width="stretch",
-            alt=f"True-colour MODIS Terra image of the Brahmaputra bounding box for {image_date}.",
+            alt=f"True-colour {satellite} image of the Brahmaputra bounding box for {image_date}.",
         )
         st.download_button(
             label="Download satellite image",
             data=image_bytes,
-            file_name=f"brahmaputra_modis_terra_{image_date}.png",
+            file_name=f"brahmaputra_{satellite.lower().replace(' ', '_')}_{image_date}.png",
             mime="image/png",
             icon=":material/download:",
         )
