@@ -140,4 +140,5 @@ SMAP passes over a cell on about two days in three. On other days the cell keeps
 The flood maps, water levels and discharge, and the copies of CHIRPS rainfall and SMAP soil moisture used here, come from EO4FLOOD by A. Tarpanelli et al. ([doi:10.5281/zenodo.21699983](https://doi.org/10.5281/zenodo.21699983), CC BY 4.0). The files in `clean_graphs/` and the maps in `paper/` are derived from it. The Sentinel-2 photos in `paper/source_images/` are from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
 
 ## License
-Research project, for academic use only.
+
+The code is under the [MIT licence](LICENSE). It does not cover the data: files derived from EO4FLOOD follow its CC BY 4.0 licence, so please credit EO4FLOOD when you reuse them.
